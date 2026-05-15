@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPI Advisors — Phase 1: Entity Structure</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0E3461;--gold:#F3BE22;--gold-dark:#c49a0f;
+  --bg:#fff;--bg2:#f5f5f5;--border:#e0e0e0;--text:#111;--text2:#666;
+  --red:#A32D2D;--red-bg:#FCEBEB;
+}
+body{font-family:'Outfit',sans-serif;background:#eef0f4;min-height:100vh;padding:2rem 1rem}
+.wrap{max-width:780px;margin:0 auto;padding-bottom:3rem}
+
+/* HEADER */
+.hdr{background:var(--navy);color:#fff;padding:1.25rem 1.5rem;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:12px}
+.hdr-icon{width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-icon svg{width:18px;height:18px}
+.hdr-title{font-size:17px;font-weight:700;letter-spacing:.01em}
+.hdr-sub{font-size:12px;opacity:.7;font-weight:400;margin-top:1px}
+.hdr-badge{margin-left:auto;background:rgba(243,190,34,.15);border:1px solid rgba(243,190,34,.35);color:var(--gold);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+
+/* INTRO BANNER */
+.intro-banner{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:1rem 1.5rem;font-size:13px;color:var(--text2);line-height:1.6;border-bottom:0.5px solid var(--border)}
+.intro-banner strong{color:var(--text)}
+
+/* CLIENT ROW */
+.client-row{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:1rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.client-row{grid-template-columns:1fr}}
+
+/* FIELDS */
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:13px;padding:7px 10px;border:0.5px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 2px rgba(14,52,97,.12)}
+.field textarea{resize:vertical;min-height:80px}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.field-hint{font-size:11px;color:var(--text2);font-style:italic;margin-top:2px}
+.required-star{color:var(--red);margin-left:2px}
+
+/* CONTENT */
+.content{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:1.5rem}
+
+/* SECTION LABEL */
+.section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:0.5px;background:var(--border)}
+
+/* Q BLOCKS */
+.q-block{margin-bottom:1.5rem}
+.q-block:last-child{margin-bottom:0}
+.q-label{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px;line-height:1.4}
+.q-hint{font-size:11px;color:var(--text2);font-style:italic;margin-bottom:8px}
+
+/* RADIO GROUP */
+.radio-group{display:flex;flex-direction:column;gap:6px}
+.radio-opt{display:flex;align-items:center;gap:10px;padding:8px 12px;border:0.5px solid var(--border);border-radius:6px;cursor:pointer;transition:border-color .15s,background .15s;background:var(--bg);user-select:none}
+.radio-opt:hover{border-color:var(--navy);background:var(--bg2)}
+.radio-opt.selected{border-color:var(--navy);background:rgba(14,52,97,.06)}
+.radio-opt input[type=radio]{accent-color:var(--navy);width:15px;height:15px;flex-shrink:0}
+.radio-opt span{font-size:14px;color:var(--text)}
+
+/* REPEAT BLOCK */
+.repeat-section{margin-top:1.5rem}
+.repeat-block{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:12px;position:relative}
+.repeat-block-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.repeat-block-title{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
+.btn-remove{background:none;border:0.5px solid var(--border);color:var(--text2);font-family:inherit;font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer;transition:background .15s}
+.btn-remove:hover{background:#fee;color:var(--red);border-color:var(--red)}
+.repeat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.repeat-grid{grid-template-columns:1fr}}
+.repeat-grid .full{grid-column:1/-1}
+.btn-add{display:flex;align-items:center;gap:8px;background:none;border:1px dashed var(--navy);color:var(--navy);font-family:inherit;font-size:13px;font-weight:600;padding:9px 16px;border-radius:6px;cursor:pointer;transition:background .15s;width:100%;justify-content:center;margin-top:4px}
+.btn-add:hover{background:rgba(14,52,97,.05)}
+.btn-add svg{width:14px;height:14px}
+
+/* CONDITIONAL FIELD */
+.conditional{display:none}
+.conditional.visible{display:block}
+
+/* SUBMIT */
+.submit-area{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-submit{background:var(--navy);color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:700;padding:11px 28px;border-radius:6px;cursor:pointer;transition:opacity .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-submit:hover{opacity:.85}
+.err-msg{font-size:12px;color:var(--red);font-weight:600;display:none}
+
+/* FOOTER */
+.footer{background:var(--navy);color:rgba(255,255,255,.5);font-size:11px;padding:.75rem 1.5rem;display:flex;justify-content:space-between;border-radius:0 0 12px 12px}
+.footer-gold{color:var(--gold)}
+
+/* SUCCESS */
+.success-section{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:3rem 1.5rem;text-align:center}
+.success-icon{width:64px;height:64px;background:#EAF3DE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;color:#3B6D11}
+.success-title{font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px}
+.success-sub{font-size:14px;color:var(--text2);line-height:1.6;max-width:480px;margin:0 auto}
+
+/* SPINNER */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+</style>
+</head>
+<body>
+
+<!-- ── FORM VIEW ── -->
+<div id="formView" class="wrap">
+
+  <div class="hdr">
+    <div class="hdr-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0E3461" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z"/></svg>
+    </div>
+    <div>
+      <div class="hdr-title">Phase 1 — Entity Structure</div>
+      <div class="hdr-sub">KPI Advisors Client Onboarding</div>
+    </div>
+    <div class="hdr-badge">Step 1 of 4</div>
+  </div>
+
+  <div class="intro-banner">
+    <strong>This first step helps us understand how your business is organized.</strong> It takes about 5 minutes. If you have multiple LLCs or entities, just add each one below.
+  </div>
+
+  <div class="client-row">
+    <div class="field">
+      <label>Your full legal name <span class="required-star">*</span></label>
+      <input type="text" id="clientName" placeholder="e.g. John Smith" required>
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input type="text" id="formDate" readonly>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ENTITY REPEAT BLOCK -->
+    <div class="section-label">Entities</div>
+    <div id="entityBlocks"></div>
+    <button class="btn-add" onclick="addEntity()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add another entity
+    </button>
+
+    <!-- STANDALONE QUESTIONS -->
+    <div style="margin-top:2rem">
+      <div class="section-label">Payroll</div>
+
+      <div class="q-block">
+        <div class="q-label">Do you run payroll for any of your entities? <span class="required-star">*</span></div>
+        <div class="radio-group">
+          <label class="radio-opt" onclick="togglePayroll(this,'yes')">
+            <input type="radio" name="payroll" value="Yes"> <span>Yes</span>
+          </label>
+          <label class="radio-opt" onclick="togglePayroll(this,'no')">
+            <input type="radio" name="payroll" value="No"> <span>No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="q-block conditional" id="payrollPlatformBlock">
+        <div class="q-label">What payroll platform do you use?</div>
+        <div class="q-hint">e.g. Gusto, ADP, Paychex</div>
+        <div class="field"><input type="text" id="payrollPlatform" placeholder="e.g. Gusto"></div>
+      </div>
+    </div>
+
+    <!-- ADDITIONAL NOTES -->
+    <div style="margin-top:2rem">
+      <div class="section-label">Additional notes</div>
+      <div class="q-block">
+        <div class="q-label">Anything else we should know about your business structure?</div>
+        <div class="q-hint">Optional</div>
+        <div class="field"><textarea id="additionalNotes" placeholder="Any additional context…"></textarea></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="submit-area">
+    <button class="btn-submit" onclick="submitForm()">
+      <span id="btnLabel">Submit — Phase 1</span>
+      <span class="spinner" id="spinner"></span>
+    </button>
+    <span class="err-msg" id="errMsg"></span>
+  </div>
+
+  <div class="footer">
+    <span class="footer-gold">KPI Advisors</span>
+    <span>kpiadvisors.co &nbsp;·&nbsp; Cole Onboarding &nbsp;·&nbsp; Phase 1 of 4</span>
+  </div>
+
+  <!-- Hidden Formspree form -->
+  <form id="fsForm" style="display:none" novalidate>
+    <div data-fs-success></div>
+    <div id="fsErr" data-fs-error></div>
+    <button type="submit" id="fsTrigger" data-fs-submit-btn></button>
+  </form>
+
+</div><!-- /formView -->
+
+
+<!-- ── SUCCESS VIEW ── -->
+<div id="successView" class="wrap" style="display:none">
+  <div class="hdr">
+    <div class="hdr-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0E3461" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    </div>
+    <div>
+      <div class="hdr-title">Phase 1 submitted</div>
+      <div class="hdr-sub">KPI Advisors Client Onboarding</div>
+    </div>
+    <div class="hdr-badge">Step 1 of 4</div>
+  </div>
+  <div class="success-section">
+    <div class="success-icon">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <div class="success-title">Thank you — Phase 1 received!</div>
+    <div class="success-sub">The KPI Advisors team has your entity information. You'll receive Phase 2 within 1 business day.</div>
+  </div>
+  <div class="footer">
+    <span class="footer-gold">KPI Advisors</span>
+    <span>kpiadvisors.co &nbsp;·&nbsp; Cole Onboarding &nbsp;·&nbsp; Phase 1 of 4</span>
+  </div>
+</div>
+
+
+<script>
+var FORM_ID = 'PHASE1_FORMSPREE_ID';
+
+// ── INIT ──
+var today = new Date();
+document.getElementById('formDate').value = (today.getMonth()+1)+'/'+today.getDate()+'/'+today.getFullYear();
+var entityCount = 0;
+addEntity(); // start with one entity block
+
+// ── ENTITY BLOCKS ──
+function addEntity() {
+  entityCount++;
+  var idx = entityCount;
+  var div = document.createElement('div');
+  div.className = 'repeat-block';
+  div.id = 'entity-' + idx;
+  div.innerHTML =
+    '<div class="repeat-block-header">' +
+      '<span class="repeat-block-title">Entity ' + idx + '</span>' +
+      (idx > 1 ? '<button class="btn-remove" onclick="removeBlock(\'entity-'+idx+'\')">Remove</button>' : '') +
+    '</div>' +
+    '<div class="repeat-grid">' +
+      '<div class="field full">' +
+        '<label>Entity name <span class="required-star">*</span></label>' +
+        '<input type="text" name="entity_'+idx+'_name" placeholder="Legal name as registered">' +
+      '</div>' +
+      '<div class="field full">' +
+        '<label>What does this entity do? <span class="required-star">*</span></label>' +
+        '<input type="text" name="entity_'+idx+'_purpose" placeholder="e.g. Holds rental properties in Dallas">' +
+      '</div>' +
+      '<div class="field">' +
+        '<label>How is this entity taxed? <span class="required-star">*</span></label>' +
+        '<select name="entity_'+idx+'_tax">' +
+          '<option value="">Select…</option>' +
+          '<option>Disregarded (single-member LLC)</option>' +
+          '<option>Partnership</option>' +
+          '<option>S-Corp</option>' +
+          '<option>Not sure</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="field">' +
+        '<label>Partners or co-owners (if any)</label>' +
+        '<input type="text" name="entity_'+idx+'_partners" placeholder="e.g. Jane Smith 50%">' +
+        '<span class="field-hint">Full names and ownership %</span>' +
+      '</div>' +
+    '</div>';
+  document.getElementById('entityBlocks').appendChild(div);
+}
+
+function removeBlock(id) {
+  var el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+// ── PAYROLL TOGGLE ──
+function togglePayroll(el, val) {
+  document.querySelectorAll('.radio-opt').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+  document.getElementById('payrollPlatformBlock').classList.toggle('visible', val === 'yes');
+}
+
+// ── BUILD PAYLOAD ──
+function buildPayload() {
+  var client = document.getElementById('clientName').value.trim();
+  var date   = document.getElementById('formDate').value;
+  var payroll = document.querySelector('input[name="payroll"]:checked');
+  var platform = document.getElementById('payrollPlatform').value.trim();
+  var notes  = document.getElementById('additionalNotes').value.trim();
+
+  var payload = {
+    _subject: 'Cole Onboarding — Phase 1: Entity Structure — ' + (client||'(no name)'),
+    '01. Client Name': client || '(not provided)',
+    '02. Date': date
+  };
+
+  // Collect entity blocks
+  var blocks = document.querySelectorAll('[id^="entity-"]');
+  blocks.forEach(function(block, i) {
+    var n = i + 1;
+    var name     = (block.querySelector('[name$="_name"]') || {}).value || '';
+    var purpose  = (block.querySelector('[name$="_purpose"]') || {}).value || '';
+    var tax      = (block.querySelector('[name$="_tax"]') || {}).value || '';
+    var partners = (block.querySelector('[name$="_partners"]') || {}).value || '';
+    payload['Entity ' + n + ' — Name']          = name;
+    payload['Entity ' + n + ' — Purpose']       = purpose;
+    payload['Entity ' + n + ' — Tax treatment'] = tax;
+    payload['Entity ' + n + ' — Partners']      = partners || 'None';
+  });
+
+  payload['Runs payroll?']        = payroll ? payroll.value : '(not answered)';
+  if (platform) payload['Payroll platform'] = platform;
+  payload['Additional notes']     = notes || '(none)';
+
+  return payload;
+}
+
+// ── VALIDATION ──
+function validate() {
+  var client = document.getElementById('clientName').value.trim();
+  if (!client) { showErr('Please enter your full legal name.'); return false; }
+  var blocks = document.querySelectorAll('[id^="entity-"]');
+  var ok = true;
+  blocks.forEach(function(block, i) {
+    var name    = (block.querySelector('[name$="_name"]') || {}).value || '';
+    var purpose = (block.querySelector('[name$="_purpose"]') || {}).value || '';
+    var tax     = (block.querySelector('[name$="_tax"]') || {}).value || '';
+    if (!name || !purpose || !tax) { ok = false; }
+  });
+  if (!ok) { showErr('Please complete all required fields in each entity block.'); return false; }
+  var payroll = document.querySelector('input[name="payroll"]:checked');
+  if (!payroll) { showErr('Please answer the payroll question.'); return false; }
+  return true;
+}
+
+// ── SUBMIT ──
+function submitForm() {
+  if (!validate()) return;
+  setLoading(true);
+  document.getElementById('errMsg').style.display = 'none';
+
+  var form    = document.getElementById('fsForm');
+  var payload = buildPayload();
+  form.querySelectorAll('input[data-pi]').forEach(function(el){ el.remove(); });
+  Object.keys(payload).forEach(function(key) {
+    var inp = document.createElement('input');
+    inp.type = 'hidden'; inp.name = key;
+    inp.value = String(payload[key]);
+    inp.setAttribute('data-pi','1');
+    form.appendChild(inp);
+  });
+
+  var observer = new MutationObserver(function() {
+    var done   = document.querySelector('[data-fs-success]');
+    var errBox = document.getElementById('fsErr');
+    if (done && done.innerHTML.trim()) { observer.disconnect(); setLoading(false); showSuccess(); return; }
+    if (errBox && errBox.textContent.trim()) { observer.disconnect(); setLoading(false); showErr('Submission error: ' + errBox.textContent.trim()); }
+  });
+  observer.observe(form, {childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style','class']});
+  setTimeout(function(){ observer.disconnect(); if(document.getElementById('spinner').style.display!=='none'){setLoading(false);showErr('No response — please check your connection and try again.');} }, 15000);
+  document.getElementById('fsTrigger').click();
+}
+
+function setLoading(on) {
+  document.getElementById('btnLabel').textContent = on ? 'Submitting…' : 'Submit — Phase 1';
+  document.getElementById('spinner').style.display = on ? 'block' : 'none';
+}
+function showErr(msg) {
+  var el = document.getElementById('errMsg'); el.textContent = msg; el.style.display = 'block';
+}
+function showSuccess() {
+  document.getElementById('formView').style.display    = 'none';
+  document.getElementById('successView').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+window.formspree = window.formspree || function(){ (formspree.q=formspree.q||[]).push(arguments); };
+formspree('initForm', { formElement: '#fsForm', formId: FORM_ID });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>

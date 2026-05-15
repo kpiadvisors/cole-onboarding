@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPI Advisors — Phase 4: Vendors & Contractors</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0E3461;--gold:#F3BE22;--gold-dark:#c49a0f;
+  --bg:#fff;--bg2:#f5f5f5;--border:#e0e0e0;--text:#111;--text2:#666;
+  --red:#A32D2D;
+}
+body{font-family:'Outfit',sans-serif;background:#eef0f4;min-height:100vh;padding:2rem 1rem}
+.wrap{max-width:780px;margin:0 auto;padding-bottom:3rem}
+.hdr{background:var(--navy);color:#fff;padding:1.25rem 1.5rem;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:12px}
+.hdr-icon{width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-icon svg{width:18px;height:18px}
+.hdr-title{font-size:17px;font-weight:700;letter-spacing:.01em}
+.hdr-sub{font-size:12px;opacity:.7;font-weight:400;margin-top:1px}
+.hdr-badge{margin-left:auto;background:rgba(243,190,34,.15);border:1px solid rgba(243,190,34,.35);color:var(--gold);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.intro-banner{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:1rem 1.5rem;font-size:13px;color:var(--text2);line-height:1.6}
+.intro-banner strong{color:var(--text)}
+.client-row{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:1rem 1.5rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:540px){.client-row{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:13px;padding:7px 10px;border:0.5px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 2px rgba(14,52,97,.12)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.required-star{color:var(--red);margin-left:2px}
+.content{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:1.5rem}
+.section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:0.5px;background:var(--border)}
+.no-vendor-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg2);border:0.5px solid var(--border);border-radius:6px;margin-bottom:1.25rem;cursor:pointer;user-select:none}
+.no-vendor-row input{accent-color:var(--navy);width:15px;height:15px}
+.no-vendor-row span{font-size:14px;color:var(--text)}
+.repeat-block{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:12px}
+.repeat-block-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.repeat-block-title{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
+.btn-remove{background:none;border:0.5px solid var(--border);color:var(--text2);font-family:inherit;font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer;transition:background .15s}
+.btn-remove:hover{background:#fee;color:var(--red);border-color:var(--red)}
+.repeat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.repeat-grid{grid-column:1fr}}
+.repeat-grid .full{grid-column:1/-1}
+.radio-group{display:flex;gap:8px;flex-wrap:wrap}
+.radio-opt{display:flex;align-items:center;gap:8px;padding:7px 12px;border:0.5px solid var(--border);border-radius:6px;cursor:pointer;transition:border-color .15s,background .15s;background:var(--bg);user-select:none;font-size:13px;color:var(--text)}
+.radio-opt:hover{border-color:var(--navy);background:var(--bg2)}
+.radio-opt.selected{border-color:var(--navy);background:rgba(14,52,97,.06)}
+.radio-opt input{accent-color:var(--navy);width:14px;height:14px;flex-shrink:0}
+.btn-add{display:flex;align-items:center;gap:8px;background:none;border:1px dashed var(--navy);color:var(--navy);font-family:inherit;font-size:13px;font-weight:600;padding:9px 16px;border-radius:6px;cursor:pointer;transition:background .15s;width:100%;justify-content:center;margin-top:4px}
+.btn-add:hover{background:rgba(14,52,97,.05)}
+.btn-add svg{width:14px;height:14px}
+.complete-banner{background:#EAF3DE;border:0.5px solid #c2ddb5;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.5rem;font-size:13px;color:#3B6D11;line-height:1.6}
+.complete-banner strong{font-weight:700}
+.submit-area{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-submit{background:var(--navy);color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:700;padding:11px 28px;border-radius:6px;cursor:pointer;transition:opacity .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-submit:hover{opacity:.85}
+.err-msg{font-size:12px;color:var(--red);font-weight:600;display:none}
+.footer{background:var(--navy);color:rgba(255,255,255,.5);font-size:11px;padding:.75rem 1.5rem;display:flex;justify-content:space-between;border-radius:0 0 12px 12px}
+.footer-gold{color:var(--gold)}
+.success-section{background:var(--bg);border:0.5px solid var(--border);border-top:none;padding:3rem 1.5rem;text-align:center}
+.success-icon{width:64px;height:64px;background:#EAF3DE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;color:#3B6D11}
+.success-title{font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px}
+.success-sub{font-size:14px;color:var(--text2);line-height:1.6;max-width:480px;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+</style>
+</head>
+<body>
+
+<div id="formView" class="wrap">
+
+  <div class="hdr">
+    <div class="hdr-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0E3461" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    </div>
+    <div>
+      <div class="hdr-title">Phase 4 — Vendors &amp; Contractors</div>
+      <div class="hdr-sub">KPI Advisors Client Onboarding</div>
+    </div>
+    <div class="hdr-badge">Step 4 of 4</div>
+  </div>
+
+  <div class="intro-banner">
+    <strong>Last step — list anyone you pay regularly.</strong> Contractors, property managers, insurance companies, loan servicers. Even if you only use them occasionally, add them here so we can set them up in your books upfront. Takes about 5 minutes.
+  </div>
+
+  <div class="client-row">
+    <div class="field">
+      <label>Your full legal name <span class="required-star">*</span></label>
+      <input type="text" id="clientName" placeholder="e.g. John Smith" required>
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input type="text" id="formDate" readonly>
+    </div>
+    <div class="field">
+      <label>Phase 1 reference #</label>
+      <input type="text" id="phaseRef" placeholder="Optional">
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="complete-banner">
+      🎉 <strong>You're on the final step of onboarding.</strong> Once you submit this form, the KPI Advisors team will have everything they need to get your books set up.
+    </div>
+
+    <!-- NO VENDORS OPTION -->
+    <label class="no-vendor-row" id="noVendorRow" onclick="toggleNoVendors()">
+      <input type="checkbox" id="noVendorCheck">
+      <span>I have no vendors or contractors to report at this time</span>
+    </label>
+
+    <!-- VENDOR BLOCKS -->
+    <div id="vendorArea">
+      <div class="section-label">Vendors &amp; Contractors</div>
+      <div id="vendorBlocks"></div>
+      <button class="btn-add" onclick="addVendor()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add another vendor or contractor
+      </button>
+    </div>
+
+  </div>
+
+  <div class="submit-area">
+    <button class="btn-submit" onclick="submitForm()">
+      <span id="btnLabel">Submit — Complete Onboarding</span>
+      <span class="spinner" id="spinner"></span>
+    </button>
+    <span class="err-msg" id="errMsg"></span>
+  </div>
+
+  <div class="footer">
+    <span class="footer-gold">KPI Advisors</span>
+    <span>kpiadvisors.co &nbsp;·&nbsp; Cole Onboarding &nbsp;·&nbsp; Phase 4 of 4</span>
+  </div>
+
+  <form id="fsForm" style="display:none" novalidate>
+    <div data-fs-success></div>
+    <div id="fsErr" data-fs-error></div>
+    <button type="submit" id="fsTrigger" data-fs-submit-btn></button>
+  </form>
+</div>
+
+<div id="successView" class="wrap" style="display:none">
+  <div class="hdr">
+    <div class="hdr-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0E3461" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    </div>
+    <div>
+      <div class="hdr-title">Onboarding complete!</div>
+      <div class="hdr-sub">KPI Advisors Client Onboarding</div>
+    </div>
+    <div class="hdr-badge">All 4 phases done</div>
+  </div>
+  <div class="success-section">
+    <div class="success-icon">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <div class="success-title">You're all set — onboarding complete!</div>
+    <div class="success-sub">Thank you for completing all 4 phases. The KPI Advisors team now has everything needed to set up your books. We'll be in touch shortly with next steps.</div>
+  </div>
+  <div class="footer">
+    <span class="footer-gold">KPI Advisors</span>
+    <span>kpiadvisors.co &nbsp;·&nbsp; Cole Onboarding &nbsp;·&nbsp; Complete</span>
+  </div>
+</div>
+
+<script>
+var FORM_ID = 'PHASE4_FORMSPREE_ID';
+var today = new Date();
+document.getElementById('formDate').value = (today.getMonth()+1)+'/'+today.getDate()+'/'+today.getFullYear();
+
+// ── NO VENDORS TOGGLE ──
+var noVendors = false;
+function toggleNoVendors(){
+  noVendors = document.getElementById('noVendorCheck').checked;
+  document.getElementById('vendorArea').style.display = noVendors ? 'none' : '';
+}
+
+// ── VENDOR BLOCKS ──
+var vendorCount = 0;
+function addVendor(){
+  vendorCount++;
+  var idx = vendorCount;
+  var div = document.createElement('div');
+  div.className='repeat-block'; div.id='vendor-'+idx;
+  div.innerHTML=
+    '<div class="repeat-block-header">' +
+      '<span class="repeat-block-title">Vendor / Contractor '+idx+'</span>' +
+      (idx>1?'<button class="btn-remove" onclick="removeBlock(\'vendor-'+idx+'\')">Remove</button>':'') +
+    '</div>' +
+    '<div class="repeat-grid">' +
+      '<div class="field full"><label>Name <span class="required-star">*</span></label><input type="text" name="vendor_'+idx+'_name" placeholder="Individual or company name — exact name as on invoices"></div>' +
+      '<div class="field full"><label>What service do they provide? <span class="required-star">*</span></label>' +
+        '<select name="vendor_'+idx+'_service"><option value="">Select…</option>' +
+        '<option>General contractor</option><option>Plumber</option><option>Electrician</option>' +
+        '<option>HVAC</option><option>Property manager</option><option>Insurance</option>' +
+        '<option>Loan servicer</option><option>Title company</option><option>CPA</option>' +
+        '<option>Attorney</option><option>Landscaping</option><option>Cleaning</option><option>Other</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="field full">' +
+        '<label>Do you have a W9 on file for this vendor? <span class="required-star">*</span></label>' +
+        '<div class="radio-group" id="w9-group-'+idx+'">' +
+          '<label class="radio-opt" onclick="selectW9('+idx+',this,\'Yes\')"><input type="radio" name="vendor_'+idx+'_w9" value="Yes"> Yes</label>' +
+          '<label class="radio-opt" onclick="selectW9('+idx+',this,\'No\')"><input type="radio" name="vendor_'+idx+'_w9" value="No"> No</label>' +
+          '<label class="radio-opt" onclick="selectW9('+idx+',this,\'Not sure\')"><input type="radio" name="vendor_'+idx+'_w9" value="Not sure"> Not sure</label>' +
+        '</div>' +
+      '</div>' +
+      '<div class="field full"><label>Notes</label><input type="text" name="vendor_'+idx+'_notes" placeholder="e.g. Used only for 124 Strawberry Lane or Paid annually"></div>' +
+    '</div>';
+  document.getElementById('vendorBlocks').appendChild(div);
+}
+
+function selectW9(idx, el, val){
+  var group = document.getElementById('w9-group-'+idx);
+  group.querySelectorAll('.radio-opt').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+}
+
+function removeBlock(id){ var el=document.getElementById(id); if(el) el.remove(); }
+
+// ── PAYLOAD ──
+function buildPayload(){
+  var client = document.getElementById('clientName').value.trim();
+  var payload = {
+    _subject: 'Cole Onboarding — Phase 4: Vendors & Contractors — '+(client||'(no name)'),
+    '01. Client Name': client||'(not provided)',
+    '02. Date': document.getElementById('formDate').value
+  };
+  var ref = document.getElementById('phaseRef').value.trim();
+  if(ref) payload['03. Phase 1 Reference'] = ref;
+
+  if(noVendors){
+    payload['Vendors'] = 'Client reported no vendors or contractors at this time.';
+    return payload;
+  }
+
+  document.querySelectorAll('[id^="vendor-"]').forEach(function(block,i){
+    var n=i+1;
+    var g=function(s){ return (block.querySelector('[name$="'+s+'"]')||{}).value||''; };
+    var w9=block.querySelector('input[name$="_w9"]:checked');
+    payload['Vendor '+n+' — Name']    = g('_name');
+    payload['Vendor '+n+' — Service'] = g('_service');
+    payload['Vendor '+n+' — W9 on file'] = w9 ? w9.value : '(not answered)';
+    payload['Vendor '+n+' — Notes']   = g('_notes')||'(none)';
+  });
+  return payload;
+}
+
+function validate(){
+  if(!document.getElementById('clientName').value.trim()){ showErr('Please enter your full legal name.'); return false; }
+  if(noVendors) return true;
+  var blocks=document.querySelectorAll('[id^="vendor-"]');
+  if(blocks.length===0){ showErr('Please add at least one vendor, or check "no vendors to report".'); return false; }
+  var ok=true;
+  blocks.forEach(function(b){
+    var name=(b.querySelector('[name$="_name"]')||{}).value||'';
+    var svc =(b.querySelector('[name$="_service"]')||{}).value||'';
+    var w9  =b.querySelector('input[name$="_w9"]:checked');
+    if(!name||!svc||!w9) ok=false;
+  });
+  if(!ok){ showErr('Please complete all required fields in every vendor block.'); return false; }
+  return true;
+}
+
+function submitForm(){
+  if(!validate()) return;
+  setLoading(true);
+  document.getElementById('errMsg').style.display='none';
+  var form=document.getElementById('fsForm'); var payload=buildPayload();
+  form.querySelectorAll('input[data-pi]').forEach(function(el){ el.remove(); });
+  Object.keys(payload).forEach(function(key){ var inp=document.createElement('input'); inp.type='hidden'; inp.name=key; inp.value=String(payload[key]); inp.setAttribute('data-pi','1'); form.appendChild(inp); });
+  var observer=new MutationObserver(function(){
+    var done=document.querySelector('[data-fs-success]'); var errBox=document.getElementById('fsErr');
+    if(done&&done.innerHTML.trim()){ observer.disconnect(); setLoading(false); showSuccess(); return; }
+    if(errBox&&errBox.textContent.trim()){ observer.disconnect(); setLoading(false); showErr('Submission error: '+errBox.textContent.trim()); }
+  });
+  observer.observe(form,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style','class']});
+  setTimeout(function(){ observer.disconnect(); if(document.getElementById('spinner').style.display!=='none'){setLoading(false);showErr('No response — please check your connection and try again.');} },15000);
+  document.getElementById('fsTrigger').click();
+}
+
+function setLoading(on){ document.getElementById('btnLabel').textContent=on?'Submitting…':'Submit — Complete Onboarding'; document.getElementById('spinner').style.display=on?'block':'none'; }
+function showErr(msg){ var el=document.getElementById('errMsg'); el.textContent=msg; el.style.display='block'; }
+function showSuccess(){ document.getElementById('formView').style.display='none'; document.getElementById('successView').style.display='block'; window.scrollTo(0,0); }
+
+addVendor();
+
+window.formspree=window.formspree||function(){ (formspree.q=formspree.q||[]).push(arguments); };
+formspree('initForm',{ formElement:'#fsForm', formId:FORM_ID });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
